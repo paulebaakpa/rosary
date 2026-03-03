@@ -1,9 +1,10 @@
 // src/App.jsx
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import "./App.css";
 import headerImage from "./assets/virgin-mary.jpeg";
+import chantMusic from "./assets/chant.mp3";
 import DivineMercy from "./DivineMercy";
 
 function Home() {
@@ -11,6 +12,26 @@ function Home() {
   const [currentBead, setCurrentBead] = useState(0);
   const [mystery, setMystery] = useState("");
   const [expanded, setExpanded] = useState({});
+  const [musicOn, setMusicOn] = useState(false);
+
+  const audioRef = useRef(null);
+
+  const beadPrayers = [
+    "Sign of the Cross ✝️",
+    "Our Father",
+    "Hail Mary 1",
+    "Hail Mary 2",
+    "Hail Mary 3",
+    "Hail Mary 4",
+    "Hail Mary 5",
+    "Hail Mary 6",
+    "Hail Mary 7",
+    "Hail Mary 8",
+    "Hail Mary 9",
+    "Hail Mary 10",
+    "Glory Be",
+    "Fatima Prayer"
+  ];
 
   const allMysteries = {
     Joyful: [
@@ -43,6 +64,7 @@ function Home() {
     ]
   };
 
+  // Set today's mystery
   useEffect(() => {
     const today = new Date().getDay();
     const weekdayMysteries = {
@@ -54,14 +76,40 @@ function Home() {
       5: "Sorrowful",
       6: "Joyful"
     };
-    setMystery(weekdayMysteries[today]);
+    const todayMystery = weekdayMysteries[today];
+    setMystery(todayMystery);
+    setExpanded({ [todayMystery]: true });
+  }, []);
+
+  // Dark mode persistence
+  useEffect(() => {
+    const saved = localStorage.getItem("darkMode");
+    if (saved) setDarkMode(JSON.parse(saved));
   }, []);
 
   useEffect(() => {
+    localStorage.setItem("darkMode", JSON.stringify(darkMode));
     document.body.classList.toggle("dark-mode", darkMode);
   }, [darkMode]);
 
+  // Music control
+  useEffect(() => {
+    if (!audioRef.current) return;
+
+    if (musicOn) {
+      audioRef.current.play();
+    } else {
+      audioRef.current.pause();
+    }
+  }, [musicOn]);
+
   const handleBeadClick = (index) => setCurrentBead(index + 1);
+  const nextBead = () => {
+    if (currentBead < beadPrayers.length - 1) {
+      setCurrentBead(currentBead + 1);
+    }
+  };
+
   const resetBeads = () => setCurrentBead(0);
   const toggleAccordion = (key) =>
     setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -79,20 +127,24 @@ function Home() {
       </header>
 
       <div className="container">
+        <audio ref={audioRef} src={chantMusic} loop />
+
         <div style={{ textAlign: "center", marginBottom: "20px" }}>
           <Link to="/divine-mercy">
-            <button className="nav-button">Divine Mercy Chaplet</button>
+            <button>Divine Mercy Chaplet</button>
           </Link>
         </div>
 
         <h2>📿 Today's Mystery</h2>
-        <p style={{ textAlign: "center", marginBottom: "1rem" }}>
-          {mystery} Mysteries
+        <p style={{ textAlign: "center" }}>{mystery} Mysteries</p>
+
+        <h2>🔔 Current Prayer</h2>
+        <p style={{ textAlign: "center", fontWeight: "bold", marginBottom: "20px" }}>
+          {beadPrayers[currentBead]}
         </p>
 
-        <h2>🟡 Rosary Beads</h2>
         <div className="beads">
-          {Array.from({ length: 10 }).map((_, index) => (
+          {beadPrayers.map((_, index) => (
             <div
               key={index}
               className={`bead ${index < currentBead ? "active" : ""}`}
@@ -100,18 +152,33 @@ function Home() {
             />
           ))}
         </div>
+
         <div style={{ textAlign: "center" }}>
+          <button onClick={nextBead}>Next</button>
           <button onClick={resetBeads}>Reset</button>
         </div>
 
-        <h2>🙏 Daily Prayers</h2>
-        <ul className="prayer-list">
-          <li>Our Father</li>
-          <li>Hail Mary</li>
-          <li>Glory Be</li>
-          <li>Apostles’ Creed</li>
-          <li>Fatima Prayer</li>
-        </ul>
+        <div className="toggle-container">
+          <label>
+            🎵 Chant Music
+            <input
+              type="checkbox"
+              checked={musicOn}
+              onChange={() => setMusicOn(!musicOn)}
+            />
+          </label>
+        </div>
+
+        <div className="toggle-container">
+          <label>
+            🌙 Dark Mode
+            <input
+              type="checkbox"
+              checked={darkMode}
+              onChange={() => setDarkMode(!darkMode)}
+            />
+          </label>
+        </div>
 
         <h2>📖 All Mysteries</h2>
         {Object.entries(allMysteries).map(([key, list]) => (
@@ -132,16 +199,6 @@ function Home() {
             )}
           </div>
         ))}
-
-        <div className="toggle-container">
-          <input
-            type="checkbox"
-            checked={darkMode}
-            onChange={() => setDarkMode(!darkMode)}
-            id="darkModeToggle"
-          />
-          <label htmlFor="darkModeToggle">🌙 Dark Mode</label>
-        </div>
       </div>
 
       <footer>
