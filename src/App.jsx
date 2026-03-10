@@ -1,11 +1,14 @@
 // src/App.jsx
-import { useState, useEffect, useRef } from "react";
-import { Routes, Route, Link, useLocation } from "react-router-dom";
+import React, { useState, useEffect, useRef } from "react";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import "./App.css";
-import headerImage from "./assets/virgin-mary.jpeg";
+
 import chantMusic from "./assets/chant.mp3";
-import DivineMercy from "./DivineMercy";
+import headerImage from "./assets/virgin-mary.jpeg";
+
+// Pages / Components
+import DivineMercy from "./pages/DivineMercy";
 
 function Home() {
   const [darkMode, setDarkMode] = useState(false);
@@ -32,6 +35,7 @@ function Home() {
     "Glory Be",
     "Fatima Prayer"
   ];
+
 
   const allMysteries = {
     Joyful: [

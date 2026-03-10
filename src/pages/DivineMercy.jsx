@@ -1,8 +1,8 @@
-// DivineMercy.jsx
+// src/pages/DivineMercy.jsx
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import divineImage from "./assets/divinemercy.jpeg"; // make sure image is in assets
-import "./App.css";
+import divineImage from "../assets/divinemercy.jpeg";
+import "../App.css";
 
 function DivineMercy() {
   return (
@@ -13,16 +13,11 @@ function DivineMercy() {
       exit={{ opacity: 0, y: -40 }}
       transition={{ duration: 0.6 }}
     >
-      {/* Divine Mercy Image */}
       <div style={{ textAlign: "center", marginBottom: "20px" }}>
-        <img
-          src={divineImage}
-          alt="Divine Mercy"
-          className="divinemercy" // updated class
-        />
+        <img src={divineImage} alt="Divine Mercy" className="divinemercy" />
       </div>
 
-      <h1 style={{ textAlign: "center", color: "#8b0000", fontFamily: "Georgia, serif", marginBottom: "1rem" }}>
+      <h1 style={{ textAlign: "center", color: "#8b0000", fontFamily: "Georgia, serif" }}>
         Divine Mercy Chaplet
       </h1>
 
@@ -68,7 +63,6 @@ function DivineMercy() {
         inexhaustible, look kindly upon us...
       </p>
 
-      {/* Back Button */}
       <div style={{ textAlign: "center", marginTop: "30px" }}>
         <Link to="/">
           <button>⬅ Back to Rosary</button>

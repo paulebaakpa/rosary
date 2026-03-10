@@ -3,5 +3,5 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/rosary-app/",   // 👈 MUST match repo name
+  base: "/rosary-app/",
 });
